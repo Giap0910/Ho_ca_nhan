@@ -4,68 +4,99 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hồ sơ cá nhân - Vương Xuân Giáp</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body class="profile-page">
   <header class="site-header">
-    <h1 class="site-title">Vương Xuân Giáp</h1>
-    <nav class="site-nav" aria-label="Điều hướng chính">
-      <ul class="nav-list">
-        <li><a href="#lien-he">Liên hệ: vxg0910@gmail.com</a></li>
-      </ul>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand-name" href="#">Vương Xuân Giáp</a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#thong-tin">Thông tin</a></li>
+          <li><a href="#du-an">Dự án</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Đổi giao diện sáng/tối">
+        Đổi theme
+      </button>
+    </div>
+
+    <section class="hero" aria-label="Giới thiệu">
+      <div class="container hero-inner">
+        <h1 class="site-title">Vương Xuân Giáp</h1>
+        <p class="hero-mail">
+          <a href="mailto:vxg0910@gmail.com">vxg0910@gmail.com</a>
+        </p>
+      </div>
+    </section>
   </header>
 
-  <main class="site-main">
+  <main class="site-main container">
     <section class="info-section" id="thong-tin">
       <h2>Thông tin cá nhân</h2>
-      <img src="avatar.jpg" alt="Ảnh đại diện" width="100" height="100">
+      <div class="info-intro">
+        <img src="avatar.jpg" alt="Ảnh đại diện của Vương Xuân Giáp" width="100" height="100" class="avatar">
+        <div class="info-lists">
+          <h3>Kỹ năng</h3>
+          <ul class="tag-list skill-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Java</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
 
-      <h3>Kỹ năng</h3>
-      <ul class="skill-list">
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>Java</li>
-        <li>Git &amp; GitHub</li>
-      </ul>
-
-      <h3>Sở thích</h3>
-      <ul class="hobby-list">
-        <li>Cầu lông</li>
-      </ul>
+          <h3>Sở thích</h3>
+          <ul class="tag-list hobby-list">
+            <li>Cầu lông</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="project-section" id="du-an">
       <h2>Dự án</h2>
       <ul class="project-list">
-        <li>Project 1</li>
-        <li>Project 2</li>
-        <li>Project 3</li>
-        <li>Project 4</li>
+        <li class="project-card">Project 1</li>
+        <li class="project-card">Project 2</li>
+        <li class="project-card">Project 3</li>
+        <li class="project-card">Project 4</li>
       </ul>
     </section>
 
     <section class="contact-section" id="lien-he">
       <h2>Liên hệ</h2>
       <form class="contact-form" action="#" method="post">
-        <p>
-          <label for="name">Họ tên:</label><br>
+        <p class="form-field">
+          <label for="name">Họ tên:</label>
           <input type="text" id="name" name="name" required>
         </p>
-        <p>
-          <label for="email">Email:</label><br>
+        <p class="form-field">
+          <label for="email">Email:</label>
           <input type="email" id="email" name="email" required>
         </p>
-        <p>
-          <label for="message">Lời nhắn:</label><br>
+        <p class="form-field">
+          <label for="message">Lời nhắn:</label>
           <textarea id="message" name="message" rows="4" required></textarea>
         </p>
-        <button type="submit">Gửi</button>
+        <button type="submit" class="btn-submit">Gửi</button>
       </form>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p></p>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Vương Xuân Giáp — vxg0910@gmail.com</p>
+    </div>
   </footer>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+    });
+  </script>
 </body>
 </html>
